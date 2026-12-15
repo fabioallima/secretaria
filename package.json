@@ -24,7 +24,7 @@
   },
   "contributors": [],
   "scripts": {
-    "dev": "",
+    "dev": "node --env-file=.env src/secretaria.js",
     "test": ""
   },
   "dependencies": {
