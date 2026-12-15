@@ -11,6 +11,24 @@ const tools = [
                 name: "getTodayDate",
                 description: "retorna a data de hoje no formato YYYY-MM-DD",
             },
+            {
+                name: "getCountryTemperature",
+                description: "retorna a temperatura de um pais",
+                parameters: {
+                    type: "object",
+                    properties: {
+                        country: {
+                            type: "string",
+                            description: "o nome do pais"
+                        },
+                        isCelsius: {
+                            type: "boolean",
+                            description: "se a temperatura deve ser retornada em Celsius (padrão é Celsius)"
+                        },
+                    },
+                    required: ["country", "isCelsius"],
+                },
+            }
         ],
     },
 ];
@@ -18,7 +36,7 @@ const tools = [
 const contents = [
     {
         role: "user",
-        parts: [{ text: "que dia é hoje?" }],
+        parts: [{ text: "Qual a temperatura do Brasil?" }],
     },
 ];
 
@@ -28,7 +46,7 @@ let response = await ai.models.generateContent({
     config: { tools },
 });
 
-console.log(response.candidates[0].content.parts[0].functionCall.name);
+console.log(response.candidates[0].content.parts[0].functionCall);
 
 contents.push(response.candidates[0].content);
 
