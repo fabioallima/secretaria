@@ -1,4 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
+import readline from "node:readline/promises";
 
 import { allDefinitions as calendarDefinitions } from "./tools/calendar.js";
 import { allDefinitions as emailDefinitions } from "./tools/email.js";
@@ -20,55 +21,112 @@ const tools = [
     },
 ];
 
-const contents = [
-    {
-        role: "user",
-        parts: [{ text: "Quais eventos tem na minha agenda hoje?" }],
-    },
-];
+const contents = [];
 
-let response = await ai.models.generateContent({
-    model: "gemini-3.5-flash-lite",
-    contents,
-    config: { tools },
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
 });
 
-while (response.functionCalls?.length) {
-    contents.push(response.candidates[0].content);
+console.log('Chat iniciado! Digite sua mensagem (ou "sair" para encerrar).\n');
 
-    const responseParts = response.functionCalls.map((functionCall) => {
-        const functionToExecute = functionCall.name;
-        const functionParameters = functionCall.args;
+try {
+    while (true) {
+        let answer;
+        try {
+            answer = await rl.question("Você: ");
+        } catch (err) {
+            if (err.code === "ERR_USE_AFTER_CLOSE" || err.name === "AbortError") {
+                break;
+            }
+            throw err;
+        }
 
-        console.log("Chamando função:", functionToExecute, functionParameters);
+        const query = answer.trim();
 
-        const fn = allFunctions[functionToExecute];
-        const result = fn
-            ? fn(functionParameters)
-            : { error: `Função "${functionToExecute}" não encontrada.` };
+        if (!query) {
+            continue;
+        }
 
-        console.log("Resultado:", result);
+        if (query.toLowerCase() === "sair" || query.toLowerCase() === "exit") {
+            console.log("Encerrando o chat. Até mais!");
+            break;
+        }
 
-        return {
-            functionResponse: {
-                name: functionToExecute,
-                response: { output: result },
+        contents.push({
+            role: "user",
+            parts: [{ text: query }],
+        });
+
+        let response = await ai.models.generateContent({
+            model: "gemini-3.5-flash-lite",
+            contents,
+            config: {
+                systemInstruction: "Você é a secretária pessoal de Fabio Lima. Seja objetiva e cordial.",
+                tools,
             },
-        };
-    });
+        });
 
-    const functionResponse = {
-        role: "user",
-        parts: responseParts,
-    };
+        const functionCallCount = {};
+        let totalFunctionCalls = 0;
 
-    contents.push(functionResponse);
+        while (response.functionCalls?.length) {
+            contents.push(response.candidates[0].content);
 
-    response = await ai.models.generateContent({
-        model: "gemini-3.5-flash-lite",
-        contents,
-        config: { tools },
-    });
+            const responseParts = response.functionCalls.map((functionCall) => {
+                const functionToExecute = functionCall.name;
+                const functionParameters = functionCall.args;
+
+                totalFunctionCalls += 1;
+                functionCallCount[functionToExecute] = (functionCallCount[functionToExecute] ?? 0) + 1;
+
+                console.log(
+                    `\n** Chamando função (#${totalFunctionCalls} | ${functionToExecute}: ${functionCallCount[functionToExecute]}ª vez):`,
+                    functionParameters
+                );
+
+                const fn = allFunctions[functionToExecute];
+                const result = fn
+                    ? fn(functionParameters)
+                    : { error: `Função "${functionToExecute}" não encontrada.` };
+
+                console.log("** Resultado:", result);
+
+                return {
+                    functionResponse: {
+                        name: functionToExecute,
+                        response: { output: result },
+                    },
+                };
+            });
+
+            const functionResponse = {
+                role: "user",
+                parts: responseParts,
+            };
+
+            contents.push(functionResponse);
+
+            response = await ai.models.generateContent({
+                model: "gemini-3.5-flash-lite",
+                contents,
+                config: {
+                    systemInstruction: "Você é a secretária pessoal de Fabio Lima. Seja objetiva e cordial.",
+                    tools,
+                },
+            });
+        }
+
+        if (totalFunctionCalls > 0) {
+            console.log(
+                `\n** Chamadas nesta interação (${totalFunctionCalls} no total):`,
+                functionCallCount
+            );
+        }
+
+        contents.push(response.candidates[0].content);
+        console.log(`\nIA: ${response.text}\n`);
+    }
+} finally {
+    rl.close();
 }
-
-console.log(response.text);
