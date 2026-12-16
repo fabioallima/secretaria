@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Mãe",
+    "relationship": "Mãe",
+    "email": "mae@familia.com",
+    "phone": "+55 11 99999-0001"
+  },
+  {
+    "name": "Juliana",
+    "relationship": "Família",
+    "email": "juliana@pessoal.com",
+    "phone": "+55 11 99999-0002"
+  },
+  {
+    "name": "Camila",
+    "relationship": "Colega de trabalho",
+    "email": "camila@empresa.com",
+    "phone": "+55 11 99999-0003"
+  },
+  {
+    "name": "Marcelo",
+    "relationship": "Colega de trabalho",
+    "email": "marcelo@empresa.com",
+    "phone": "+55 11 99999-0004"
+  },
+  {
+    "name": "Mariana",
+    "relationship": "Liderança técnica",
+    "email": "mariana@empresa.com",
+    "phone": "+55 11 99999-0005"
+  },
+  {
+    "name": "Thiago",
+    "relationship": "Colega de trabalho",
+    "email": "thiago@empresa.com",
+    "phone": "+55 11 99999-0006"
+  },
+  {
+    "name": "Lucas",
+    "relationship": "Colega de trabalho",
+    "email": "lucas@empresa.com",
+    "phone": "+55 11 99999-0007"
+  },
+  {
+    "name": "Rafael",
+    "relationship": "Cliente",
+    "email": "rafael@cliente.com",
+    "phone": "+55 11 99999-0008"
+  }
+]

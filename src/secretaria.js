@@ -1,36 +1,29 @@
 import { GoogleGenAI } from "@google/genai";
 
-import calendarFunctions from "./tools/calendar.js";
-import emailFunctions from "./tools/email.js";
+import { allDefinitions as calendarDefinitions } from "./tools/calendar.js";
+import { allDefinitions as emailDefinitions } from "./tools/email.js";
+import { allDefinitions as contactsDefinitions } from "./tools/contacts.js";
 
-console.log("--- Testes com parâmetros ---");
-console.log(calendarFunctions[1].function({ date: "2026-12-15" }));
-//console.log(emailFunctions[1].function({ to: "camila@empresa.com", subject: "Teste", body: "Olá!" }));
-
-console.log("--- Testes sem parâmetros ---");
-console.log(calendarFunctions[0].function());
-console.log(calendarFunctions[1].function());
-console.log(calendarFunctions[2].function());
-console.log(calendarFunctions[3].function());
-//console.log(emailFunctions[0].function());
-//console.log(emailFunctions[1].function());
-
-/*const ai = new GoogleGenAI({
+const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GEN_AI_API_KEY,
 });
 
-const allFunctions = [...calendarFunctions, ...emailFunctions];
+const allDefinitions = [...calendarDefinitions, ...emailDefinitions, ...contactsDefinitions];
+const allDeclarations = allDefinitions.map((definition) => definition.declarations);
+const allFunctions = Object.fromEntries(
+    allDefinitions.map((definition) => [definition.declarations.name, definition.function])
+);
 
 const tools = [
     {
-        functionDeclarations: allFunctions
+        functionDeclarations: allDeclarations,
     },
 ];
 
 const contents = [
     {
         role: "user",
-        parts: [{ text: "Marque um evento novo para o dia 16/12/2026 as 10:00 chamado 'Reunião com o time' com Camila, Marcelo e Thiago?" }],
+        parts: [{ text: "Quais eventos tem na minha agenda hoje?" }],
     },
 ];
 
@@ -40,33 +33,36 @@ let response = await ai.models.generateContent({
     config: { tools },
 });
 
-const functionCall = response.functionCalls?.[0];
-console.log(functionCall);
-
-if (functionCall) {
+while (response.functionCalls?.length) {
     contents.push(response.candidates[0].content);
 
-    const mockResults = {
-        getTodayDate: { output: "2026-12-15" },
-        getEvents: {
-            output: [
-                { title: "Daily", time: "09:30", attendees: ["Time"] },
-                { title: "Dentista", time: "16:00", attendees: ["Fabio"] },
-            ],
-        },
+    const responseParts = response.functionCalls.map((functionCall) => {
+        const functionToExecute = functionCall.name;
+        const functionParameters = functionCall.args;
+
+        console.log("Chamando função:", functionToExecute, functionParameters);
+
+        const fn = allFunctions[functionToExecute];
+        const result = fn
+            ? fn(functionParameters)
+            : { error: `Função "${functionToExecute}" não encontrada.` };
+
+        console.log("Resultado:", result);
+
+        return {
+            functionResponse: {
+                name: functionToExecute,
+                response: { output: result },
+            },
+        };
+    });
+
+    const functionResponse = {
+        role: "user",
+        parts: responseParts,
     };
 
-    contents.push({
-        role: "user",
-        parts: [
-            {
-                functionResponse: {
-                    name: functionCall.name,
-                    response: mockResults[functionCall.name] ?? { output: "ok" },
-                },
-            },
-        ],
-    });
+    contents.push(functionResponse);
 
     response = await ai.models.generateContent({
         model: "gemini-3.5-flash-lite",
@@ -75,4 +71,4 @@ if (functionCall) {
     });
 }
 
-console.log(response.candidates[0].content.parts[0].text);*/
+console.log(response.text);

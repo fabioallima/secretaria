@@ -33,6 +33,6 @@ const sendEmail = {
     },
 };
 
-const allFunctions = [getEmails, sendEmail];
+const allDefinitions = [getEmails, sendEmail];
 
-export default allFunctions;
+export { allDefinitions };
