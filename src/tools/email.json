@@ -1,0 +1,34 @@
+[
+  {
+    "sender": "camila@empresa.com",
+    "message": "Oi Fabio! Consegue revisar o PR da integração com o Gemini antes da daily?"
+  },
+  {
+    "sender": "marcelo@empresa.com",
+    "message": "Pessoal, subi a documentação da nova API de eventos no repositório."
+  },
+  {
+    "sender": "mariana@empresa.com",
+    "message": "Fabio, confirmando nosso 1:1 hoje às 14:00 para alinharmos as metas do trimestre."
+  },
+  {
+    "sender": "rafael@cliente.com",
+    "message": "Olá Fabio, tudo bem? Combinado o almoço amanhã às 12:30 para falarmos sobre a nova fase."
+  },
+  {
+    "sender": "thiago@empresa.com",
+    "message": "Lembrete: na sexta-feira temos a Review da Sprint às 15:00 e depois o happy hour às 19:00!"
+  },
+  {
+    "sender": "lucas@empresa.com",
+    "message": "Separei alguns pontos de segurança nas variáveis de ambiente para olharmos no code review de quinta."
+  },
+  {
+    "sender": "clinica@odontovida.com.br",
+    "message": "Confirmamos sua consulta com o dentista para o dia 15/12/2026 às 17:00."
+  },
+  {
+    "sender": "juliana@pessoal.com",
+    "message": "Amor, não esquece que no sábado às 15:30 vamos fazer as compras de Natal!"
+  }
+]

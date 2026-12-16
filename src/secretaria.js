@@ -3,7 +3,19 @@ import { GoogleGenAI } from "@google/genai";
 import calendarFunctions from "./tools/calendar.js";
 import emailFunctions from "./tools/email.js";
 
-const ai = new GoogleGenAI({
+console.log("--- Testes com parâmetros ---");
+console.log(calendarFunctions[1].function({ date: "2026-12-15" }));
+//console.log(emailFunctions[1].function({ to: "camila@empresa.com", subject: "Teste", body: "Olá!" }));
+
+console.log("--- Testes sem parâmetros ---");
+console.log(calendarFunctions[0].function());
+console.log(calendarFunctions[1].function());
+console.log(calendarFunctions[2].function());
+console.log(calendarFunctions[3].function());
+//console.log(emailFunctions[0].function());
+//console.log(emailFunctions[1].function());
+
+/*const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GEN_AI_API_KEY,
 });
 
@@ -63,4 +75,4 @@ if (functionCall) {
     });
 }
 
-console.log(response.candidates[0].content.parts[0].text);
+console.log(response.candidates[0].content.parts[0].text);*/

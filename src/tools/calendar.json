@@ -1,0 +1,160 @@
+{
+  "2026-12-15": [
+    {
+      "title": "Reunião com o time de desenvolvimento",
+      "description": "Alinhamento diário sobre as entregas da sprint e revisão de PRs.",
+      "date": "2026-12-15",
+      "time": "09:30",
+      "attendees": ["Fabio", "Camila", "Marcelo", "Thiago"]
+    },
+    {
+      "title": "1:1 com liderança técnica",
+      "description": "Acompanhamento de metas do trimestre e próximos passos do projeto.",
+      "date": "2026-12-15",
+      "time": "14:00",
+      "attendees": ["Fabio", "Mariana"]
+    },
+    {
+      "title": "Consulta no dentista",
+      "description": "Retorno semestral para limpeza e avaliação.",
+      "date": "2026-12-15",
+      "time": "17:00",
+      "attendees": ["Fabio"]
+    }
+  ],
+  "2026-12-16": [
+    {
+      "title": "Refinamento de backlog",
+      "description": "Detalhamento das histórias técnicas de integração com IA.",
+      "date": "2026-12-16",
+      "time": "10:00",
+      "attendees": ["Fabio", "Camila", "Lucas"]
+    },
+    {
+      "title": "Almoço com cliente",
+      "description": "Conversa presencial sobre escopo da nova fase.",
+      "date": "2026-12-16",
+      "time": "12:30",
+      "attendees": ["Fabio", "Rafael"]
+    },
+    {
+      "title": "Aula de inglês",
+      "description": "Prática de conversação e vocabulário técnico.",
+      "date": "2026-12-16",
+      "time": "18:00",
+      "attendees": ["Fabio", "Professor Bruno"]
+    }
+  ],
+  "2026-12-17": [
+    {
+      "title": "Code review de segurança",
+      "description": "Revisão dos endpoints de autenticação e variáveis de ambiente.",
+      "date": "2026-12-17",
+      "time": "09:00",
+      "attendees": ["Fabio", "Lucas", "Ana"]
+    },
+    {
+      "title": "Workshop de Arquitetura",
+      "description": "Apresentação sobre padrões de function calling e agentes.",
+      "date": "2026-12-17",
+      "time": "11:00",
+      "attendees": ["Fabio", "Marcelo", "Thiago", "Ana"]
+    },
+    {
+      "title": "Treino na academia",
+      "description": "Treino de força e cárdio.",
+      "date": "2026-12-17",
+      "time": "18:30",
+      "attendees": ["Fabio"]
+    }
+  ],
+  "2026-12-18": [
+    {
+      "title": "Sincronização com Produto",
+      "description": "Definição de prioridades para o roadmap de janeiro.",
+      "date": "2026-12-18",
+      "time": "10:30",
+      "attendees": ["Fabio", "Mariana", "Rafael"]
+    },
+    {
+      "title": "Review da Sprint",
+      "description": "Demonstração das funcionalidades concluídas na semana.",
+      "date": "2026-12-18",
+      "time": "15:00",
+      "attendees": ["Fabio", "Camila", "Marcelo", "Thiago", "Mariana"]
+    },
+    {
+      "title": "Happy hour da equipe",
+      "description": "Confraternização de fim de ano.",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "attendees": ["Fabio", "Camila", "Marcelo", "Thiago"]
+    }
+  ],
+  "2026-12-19": [
+    {
+      "title": "Revisão financeira pessoal",
+      "description": "Planejamento de orçamento e metas para janeiro.",
+      "date": "2026-12-19",
+      "time": "10:00",
+      "attendees": ["Fabio"]
+    },
+    {
+      "title": "Compras de Natal",
+      "description": "Compra dos presentes pendentes da família.",
+      "date": "2026-12-19",
+      "time": "15:30",
+      "attendees": ["Fabio", "Juliana"]
+    }
+  ],
+  "2026-12-20": [
+    {
+      "title": "Corrida no parque",
+      "description": "Treino leve de 5 km pela manhã.",
+      "date": "2026-12-20",
+      "time": "08:00",
+      "attendees": ["Fabio", "Juliana"]
+    },
+    {
+      "title": "Almoço em família",
+      "description": "Almoço de domingo na casa dos pais.",
+      "date": "2026-12-20",
+      "time": "13:00",
+      "attendees": ["Fabio", "Juliana", "Carlos", "Helena"]
+    }
+  ],
+  "2026-12-21": [
+    {
+      "title": "Planejamento semanal",
+      "description": "Organização das entregas da última semana antes do recesso.",
+      "date": "2026-12-21",
+      "time": "09:00",
+      "attendees": ["Fabio", "Camila", "Marcelo"]
+    },
+    {
+      "title": "Revisão de exames médicos",
+      "description": "Retorno com o clínico geral para avaliação dos exames de rotina.",
+      "date": "2026-12-21",
+      "time": "16:30",
+      "attendees": ["Fabio"]
+    }
+  ],
+  "2026-12-22": [
+    {
+      "title": "Deploy de fechamento do ano",
+      "description": "Publicação da versão estável e monitoramento dos logs em produção.",
+      "date": "2026-12-22",
+      "time": "14:00",
+      "attendees": ["Fabio", "Thiago", "Lucas"]
+    }
+  ],
+  "2026-12-23": [
+    {
+      "title": "Retrospectiva de encerramento",
+      "description": "Balanço dos aprendizados do ano e alinhamento para o recesso.",
+      "date": "2026-12-23",
+      "time": "11:00",
+      "attendees": ["Fabio", "Camila", "Marcelo", "Thiago", "Mariana"]
+    }
+  ]
+}
